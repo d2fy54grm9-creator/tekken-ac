@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tekken Aç 💗</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#fff1f6,#ffe1ec,#fff8fb);
+    color:#4a2b35;
+    text-align:center;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:920px;margin:auto;padding:34px 18px 70px}
+  h1{font-size:42px;margin:18px 0 8px;color:#e84f7a}
+  .sub{font-size:18px;margin-bottom:24px;color:#704454}
+  .card{
+    background:rgba(255,255,255,.72);
+    border-radius:24px;
+    padding:24px;
+    box-shadow:0 12px 35px rgba(232,79,122,.18);
+    backdrop-filter:blur(8px);
+  }
+  button{
+    border:0;
+    border-radius:18px;
+    padding:17px 30px;
+    font-size:21px;
+    font-weight:700;
+    color:white;
+    background:linear-gradient(135deg,#ff5c8a,#ff7b6e);
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(255,92,138,.35);
+    transition:.2s;
+    margin-top:18px;
+  }
+  button:active{transform:scale(.96)}
+  #result{display:none;margin-top:28px;animation:pop .35s ease}
+  #photo{
+    width:100%;
+    max-width:560px;
+    max-height:520px;
+    object-fit:cover;
+    border-radius:22px;
+    box-shadow:0 10px 25px rgba(0,0,0,.16);
+  }
+  #message{
+    font-size:22px;
+    font-weight:700;
+    margin:18px auto 8px;
+    max-width:680px;
+    color:#6a3446;
+    line-height:1.35;
+  }
+  .small{font-size:15px;color:#87616e;margin-top:14px}
+  .hearts span{
+    position:fixed;
+    top:-20px;
+    animation:fall 4s linear forwards;
+    pointer-events:none;
+    font-size:22px;
+  }
+  @keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Bugün Biraz Gülme Zamanı 💗</h1>
+  <p class="sub">Moralin bozuksa bile yalnız değilsin. Ben buradayım, senin yanındayım.</p>
+
+  <div class="card">
+    <p><b>Bu site sadece sana küçük bir moral hediyesi.</b><br>
+    Çünkü bazen tek gereken şey güzel bir fotoğraf, küçük bir gülüş ve “her şey geçecek” diyen biri.</p>
+
+    <button onclick="tekkenAc()">💌 Tekken Aç</button>
+    <p class="small">Butona her basışında farklı bir fotoğraf ve moral mesajı çıkacak.</p>
+
+    <div id="result">
+      <img id="photo" src="" alt="Sürpriz fotoğraf">
+      <div id="message"></div>
+    </div>
+  </div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+const photos = ["foto1.jpeg","foto2.jpeg","foto3.jpeg","foto4.jpeg"];
+
+const messages = [
+  "Bak şu yüzlere… Bu kadar tatlı anılar varken bugün de toparlanırız. Sen sandığından çok daha güçlüsün.",
+  "Moralin düşebilir, bu çok normal. Ama ben senin yeniden gülüşünü görmeyi sabırla beklerim.",
+  "Bugün kötü geçmiş olabilir ama sen kötü bir gün değilsin. Sen hâlâ benim en sevdiğim insansın.",
+  "Biraz dur, nefes al. Her şeyi tek başına taşımak zorunda değilsin; ben varım.",
+  "Sen güldüğünde ortam gerçekten değişiyor. O yüzden acelem yok, ama o gülüşü geri getireceğiz.",
+  "Kendine çok yüklenme. Elinden geleni yapıyorsun ve bu bile çok değerli."
+];
+
+let last = -1;
+
+function tekkenAc(){
+  let i;
+  do { i = Math.floor(Math.random() * photos.length); } while(i === last && photos.length > 1);
+  last = i;
+
+  document.getElementById("photo").src = photos[i];
+  document.getElementById("message").innerText = messages[Math.floor(Math.random() * messages.length)];
+  const res = document.getElementById("result");
+  res.style.display = "block";
+  res.style.animation = "none";
+  void res.offsetWidth;
+  res.style.animation = "pop .35s ease";
+
+  kalpYagdir();
+}
+
+function kalpYagdir(){
+  const area = document.getElementById("hearts");
+  for(let i=0;i<18;i++){
+    const s=document.createElement("span");
+    s.innerText = ["💗","✨","💕","🌸"][Math.floor(Math.random()*4)];
+    s.style.left = Math.random()*100 + "vw";
+    s.style.animationDelay = (Math.random()*0.8) + "s";
+    area.appendChild(s);
+    setTimeout(()=>s.remove(),4500);
+  }
+}
+</script>
+</body>
+</html>
